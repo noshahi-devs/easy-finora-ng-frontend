@@ -1,108 +1,1737 @@
-.recommend-title {
-  text-align: center;
-  font-weight: 600;
-  font-size: 24px;
-  margin-bottom: 25px;
-}
-
-/* GRID */
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 15px;
-}
-
-/* CARD */
-.product-card {
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 1px 5px rgba(0,0,0,.1);
-  overflow: hidden;
+.main-box {
   position: relative;
-  transition: transform .3s;
-
-  &:hover { transform: translateY(-5px); }
-}
-
-.product-img {
   width: 100%;
-  height: 300px;
-  object-fit: cover;
-}
-
-.hover-img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  transition: .4s;
-}
-
-.product-card:hover .hover-img {
-  opacity: 1;
-}
-
-.card-body { padding: 10px; }
-
-.product-title {
-  font-size: 15px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.price-row {
+  min-height: 100vh;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+  background-color: purple;
 
-.price {
-  color: #ff4500;
-  font-weight: bold;
-}
 
-.discount {
-  font-size: 13px;
-  margin-left: 5px;
-}
 
-.cart-btn {
-  border: 1px solid #ccc;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  background: none;
+  /* Main content area - FIXED SCROLL ISSUE */
+  .main-content {
+    /* Same as sidebar width */
+    // width: calc(100% - 280px);
+    min-height: 100vh;
+    padding-top: 20px;
+    /* Reduced padding since boxes are not fixed anymore */
+    padding-bottom: 100px;
+  }
 
-  &.cart-btn:hover {
-      border: 1px solid grey;
-      border-radius: 8px;
-      box-shadow: 0 2px 5px rgba(0, 0, 5, 0.3);
+  /* Top Header Section - UPDATED: Single box for search and profile */
+  .top-header {
+    width: 1000px;
+    margin: 20px auto 30px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  /* UPDATED: Single box containing both search and profile */
+  .search-profile-box {
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 20px 30px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    border-left: 1px solid transparent;
+    border-top: 3px solid rgba(100, 150, 255, 0.7);
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1000px;
+    gap: 40px;
+  }
+
+  /* Hover effect for outer box */
+  .search-profile-box:hover {
+    transform: translateY(-5px);
+    border-left: 1px solid #fff;
+    box-shadow: 2px 2px 8px rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+
+  /* Focus/click glow effect on outer box */
+  .search-profile-box.focused {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.6),
+      0 0 30px rgba(100, 150, 255, 0.4),
+      0 0 40px rgba(100, 150, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.2);
+    border-left: 1px solid rgba(255, 255, 255, 0.8);
+    animation: pulse 2s infinite;
+  }
+
+  /* Pulsing animation for glow effect */
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6),
+        0 0 30px rgba(100, 150, 255, 0.4),
+        0 0 40px rgba(100, 150, 255, 0.2);
     }
-}
 
-/* VIEW MORE */
-.view-more-wrapper {
-  text-align: center;
-  margin-top: 30px;
-}
+    50% {
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.7),
+        0 0 35px rgba(100, 150, 255, 0.5),
+        0 0 45px rgba(100, 150, 255, 0.3);
+    }
 
-.view-more-btn {
-  border: 1px solid #000;
-  padding: 10px 40px;
-  font-weight: 600;
-  background: #fff;
-} 
+    100% {
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6),
+        0 0 30px rgba(100, 150, 255, 0.4),
+        0 0 40px rgba(100, 150, 255, 0.2);
+    }
+  }
 
-/* RESPONSIVE */
-@media (max-width: 1200px) {
-  .product-grid { grid-template-columns: repeat(3, 1fr); }
-}
+  /* Left side: Search section */
+  .search-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
 
-@media (max-width: 768px) {
-  .product-grid { grid-template-columns: repeat(2, 1fr); }
-}
+  /* Search container */
+  .search-container-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    background-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
 
-@media (max-width: 480px) {
-  .product-grid { grid-template-columns: repeat(1, 1fr); }
+  /* Hover effect for inner search box */
+  .search-profile-box:hover .search-container-wrapper {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+  }
+
+  /* Focus effect for inner search box */
+  .search-profile-box.focused .search-container-wrapper {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  }
+
+  /* Search container */
+  .search-container {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+  }
+
+  .search-icon {
+    color: #fff;
+    font-size: 20px;
+    padding-right: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+    padding: 0;
+    width: 100%;
+  }
+
+  .search-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Search icon animation on hover */
+  .search-profile-box:hover .search-icon {
+    color: rgba(255, 255, 255, 0.9);
+    transform: scale(1.1);
+  }
+
+  /* Search icon animation on focus */
+  .search-profile-box.focused .search-icon {
+    color: #ffffff;
+    transform: scale(1.2);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  }
+
+  /* Placeholder color change on focus */
+  .search-profile-box.focused .search-input::placeholder {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Right side: Profile section - INSIDE THE SAME BOX */
+  .profile-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-left: 20px;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* Profile image box */
+  .profile-image-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .profile-image-box:hover {
+    border-color: rgba(255, 255, 255, 0.7);
+    transform: scale(1.05);
+  }
+
+  .profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Profile text */
+  .profile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .profile-name {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .profile-role {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* Info boxes wrapper - NOW IN NORMAL FLOW */
+  .info-boxes-wrapper {
+    position: relative;
+    /* Changed from fixed */
+    width: 1000px;
+    margin: 0 auto 50px auto;
+    /* Centered with margin */
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    z-index: 100;
+    align-items: stretch;
+    /* Makes all boxes same height */
+  }
+
+  /* Individual info box - UPDATED FOR COMPACT HEIGHT */
+  .info-box {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    padding: 15px;
+    /* Reduced from 25px */
+    transition: all 0.3s ease;
+    border-left: 1px solid transparent;
+    backdrop-filter: blur(5px);
+    min-height: 200px;
+    /* Reduced from 280px */
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid rgba(46, 204, 113, 0.7);
+  }
+
+  /* Hover effect for individual info boxes */
+  .info-box:hover {
+    border-left: 1px solid #fff;
+    box-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+  }
+
+  /* Second box has different border color */
+  .info-box:nth-child(2) {
+    border-top: 3px solid rgba(155, 89, 182, 0.7);
+  }
+
+  /* Sequence boxes container - NOW IN NORMAL FLOW */
+  .sequence-container {
+    width: 1000px;
+    margin: 0 auto;
+    /* Centered in main content */
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 50px;
+    /* Reduced margin since boxes are not fixed */
+    margin-bottom: 50px;
+  }
+
+  /* Sequence rows */
+  .sequence-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    /* Reduced gap to make boxes wider */
+    width: 100%;
+  }
+
+  /* Sequence boxes - UPDATED: WIDER BOXES TO MATCH ABOVE BOXES */
+  .sequence-box {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    padding: 25px 20px;
+    transition: all 0.3s ease;
+    border-left: 1px solid transparent;
+    backdrop-filter: blur(5px);
+    text-align: center;
+    color: #fff;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 220px;
+    min-width: 0;
+    /* Allow boxes to shrink if needed */
+  }
+
+  /* Hover effect for sequence boxes */
+  .sequence-box:hover {
+    border-left: 1px solid #fff;
+    box-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+  }
+
+  /* Sequence box icon - UPDATED FOR FONT AWESOME */
+  .sequence-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: block;
+    height: 60px;
+    width: 60px;
+    line-height: 60px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Sequence icon hover effect */
+  .sequence-icon i {
+    transition: all 0.3s ease;
+  }
+
+  .sequence-box:hover .sequence-icon i {
+    transform: scale(1.1);
+    color: rgba(255, 255, 255, 1);
+  }
+
+  .sequence-box:hover .sequence-icon {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+
+  /* Sequence box title */
+  .sequence-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    margin-top: 15px;
+    /* Reduced from 20px */
+    margin-bottom: 10px;
+  }
+
+  /* Sequence box number */
+  .sequence-number {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+  }
+
+  /* Checkbox circle below icon */
+  .checkbox-circle-container {
+    position: relative;
+    margin: 5px 0;
+    height: 28px;
+    width: 28px;
+  }
+
+  .checkbox-circle {
+    display: none;
+  }
+
+  .checkbox-circle+label {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .checkbox-circle:checked+label {
+    background-color: rgba(75, 255, 100, 0.3);
+    border-color: rgba(75, 255, 100, 0.7);
+    box-shadow: 0 0 10px rgba(75, 255, 100, 0.5);
+  }
+
+  .checkbox-circle:checked+label:after {
+    content: "✓";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .checkbox-circle+label:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+  }
+
+  /* Credit Card Container */
+  .credit-card-container {
+    width: 1000px;
+    margin: 0 auto;
+    margin-top: 50px;
+    margin-bottom: 50px;
+  }
+
+  /* Credit Card Section - UPDATED: CARD AND DETAILS IN ONE BOX */
+  .credit-card-section {
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 25px;
+    /* Reduced padding */
+    transition: all 0.3s ease;
+    border-left: 1px solid transparent;
+    backdrop-filter: blur(5px);
+    border-top: 3px solid rgba(255, 193, 7, 0.7);
+  }
+
+  .credit-card-section:hover {
+    border-left: 1px solid #fff;
+    box-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+  }
+
+  /* NEW: Card and Details side by side */
+  .credit-card-body {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+  }
+
+  /* Credit Card Header */
+  .credit-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    /* Reduced */
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .credit-card-title {
+    color: #fff;
+    font-size: 22px;
+    /* Reduced */
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .credit-card-title i {
+    color: rgba(255, 193, 7, 0.9);
+    font-size: 24px;
+    /* Reduced */
+  }
+
+  /* SMALLER CARD STYLES */
+  .flip-card-container {
+    perspective: 1000px;
+    width: 400px;
+    /* Reduced width */
+    height: 230px;
+    /* Reduced height */
+  }
+
+  .flip-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+  }
+
+  .flip-card.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front,
+  .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    /* Slightly smaller radius */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    /* Reduced padding */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+    /* Reduced shadow */
+    border: 1px solid rgba(255, 215, 0, 0.2);
+  }
+
+  .flip-card-front {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(255, 215, 0, 0.15));
+  }
+
+  .flip-card-back {
+    background: linear-gradient(135deg, rgba(100, 100, 100, 0.2), rgba(150, 150, 150, 0.15));
+    transform: rotateY(180deg);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+  }
+
+  /* Realistic Card Back Styles */
+  .magnetic-strip {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-color: #000;
+    border-radius: 0;
+  }
+
+  .card-back-details {
+    position: absolute;
+    top: 70px;
+    left: 20px;
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 1px;
+    opacity: 0.7;
+  }
+
+  .card-back-number {
+    font-family: 'Courier New', monospace;
+    margin-bottom: 5px;
+  }
+
+  .card-back-expiry,
+  .card-back-holder {
+    font-size: 11px;
+    margin-top: 3px;
+  }
+
+  .signature-panel {
+    position: absolute;
+    top: 120px;
+    left: 20px;
+    right: 20px;
+    background-color: #fff;
+    height: 40px;
+    border-radius: 5px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .signature-label {
+    color: #000;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+
+  .signature-line {
+    flex-grow: 1;
+    height: 1px;
+    background-color: #ccc;
+    margin: 0 15px;
+    border-bottom: 1px dashed #999;
+  }
+
+  .cvv-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .cvv-label {
+    color: #000;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+
+  .cvv-number {
+    color: #000;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 2px;
+    background-color: #f0f0f0;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-top: 2px;
+  }
+
+  /* UPDATED: Card logo position - CVV के ऊपर */
+  .card-back-logo {
+    position: absolute;
+    bottom: 100px;
+    /* थोड़ा नीचे किया */
+    right: 20px;
+  }
+
+  .security-text {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 9px;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  /* SMALLER CARD ELEMENTS */
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    /* Reduced */
+  }
+
+  .card-type {
+    color: #FFD700;
+    font-size: 18px;
+    /* Reduced */
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    /* Reduced */
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+    /* Reduced */
+  }
+
+  /* Card right section - chip and contactless symbol */
+  .card-right-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* Reduced */
+  }
+
+  /* Card chip - SMALLER */
+  .card-chip {
+    width: 38px;
+    /* Reduced */
+    height: 30px;
+    /* Reduced */
+    background: linear-gradient(135deg, #D4AF37, #FFD700);
+    border-radius: 5px;
+    /* Reduced */
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    /* Reduced */
+  }
+
+  /* Chip lines */
+  .card-chip:before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    /* Reduced */
+  }
+
+  .card-chip:after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    /* Reduced */
+    height: 12px;
+    /* Reduced */
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+  }
+
+  /* Contactless symbol - SMALLER */
+  .contactless-symbol {
+    position: relative;
+    width: 34px;
+    /* Reduced */
+    height: 25px;
+    /* Reduced */
+    margin-left: 4px;
+    /* Reduced */
+  }
+
+  .contactless-line {
+    position: absolute;
+    border: 1.5px solid #FFD700;
+    /* Reduced */
+    border-radius: 50%;
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+  }
+
+  .contactless-line:nth-child(1) {
+    width: 17px;
+    /* Reduced */
+    height: 17px;
+    /* Reduced */
+    top: 4px;
+    /* Adjusted */
+    left: 8.5px;
+    /* Adjusted */
+    transform: rotate(45deg);
+  }
+
+  .contactless-line:nth-child(2) {
+    width: 14px;
+    /* Reduced */
+    height: 14px;
+    /* Reduced */
+    top: 6px;
+    /* Adjusted */
+    left: 10px;
+    /* Adjusted */
+    transform: rotate(45deg);
+  }
+
+  .contactless-line:nth-child(3) {
+    width: 11px;
+    /* Reduced */
+    height: 11px;
+    /* Reduced */
+    top: 8px;
+    /* Adjusted */
+    left: 11.5px;
+    /* Adjusted */
+    transform: rotate(45deg);
+  }
+
+  .contactless-line:nth-child(4) {
+    width: 8px;
+    /* Reduced */
+    height: 8px;
+    /* Reduced */
+    top: 10px;
+    /* Adjusted */
+    left: 13px;
+    /* Adjusted */
+    transform: rotate(45deg);
+  }
+
+  /* Card number section - SMALLER */
+  .card-number-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    /* Reduced */
+  }
+
+  .card-number-main {
+    color: #fff;
+    font-size: 22px;
+    /* Reduced */
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    /* Reduced */
+    font-family: 'Courier New', monospace;
+    text-align: center;
+    margin-bottom: 4px;
+    /* Reduced */
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+    /* Reduced */
+  }
+
+  .card-number-last4 {
+    color: #FFD700;
+    font-size: 26px;
+    /* Reduced */
+    font-weight: 700;
+    letter-spacing: 4px;
+    /* Reduced */
+    font-family: 'Courier New', monospace;
+    text-align: center;
+  }
+
+  /* Card bottom section - SMALLER */
+  .card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    margin-top: 8px;
+    /* Reduced */
+  }
+
+  .card-bottom-left {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-expiry-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+    /* Reduced */
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    /* Reduced */
+    margin-bottom: 2px;
+    /* Reduced */
+    text-transform: uppercase;
+  }
+
+  .card-expiry {
+    color: #fff;
+    font-size: 16px;
+    /* Reduced */
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    /* Reduced */
+  }
+
+  /* Card holder name - SMALLER */
+  .card-holder {
+    color: #fff;
+    font-size: 18px;
+    /* Reduced */
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    /* Reduced */
+    text-transform: uppercase;
+    max-width: 180px;
+    /* Reduced */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -22px;
+    /* Adjusted */
+  }
+
+  .card-logo {
+    color: #FFD700;
+    font-size: 20px;
+    /* Reduced */
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    /* Reduced */
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .card-logo-main {
+    font-size: 22px;
+    /* Reduced */
+    font-weight: 800;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+    /* Reduced */
+  }
+
+  .card-logo-type {
+    font-size: 14px;
+    /* Reduced */
+    font-weight: 600;
+    margin-top: -4px;
+    /* Adjusted */
+  }
+
+  /* Card Details Box - Right Side - SMALLER */
+  .card-details-box {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 20px;
+    /* Reduced */
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    height: 230px;
+    /* Match card height */
+  }
+
+  .card-details-box:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .card-details-title {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 17px;
+    /* Reduced */
+    font-weight: 600;
+    margin-bottom: 12px;
+    /* Reduced */
+    padding-bottom: 8px;
+    /* Reduced */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .card-details-list {
+    list-style: none;
+    margin-bottom: 15px;
+    /* Reduced */
+    flex-grow: 1;
+  }
+
+  .card-details-item {
+    margin-bottom: 10px;
+    /* Reduced */
+    padding-bottom: 6px;
+    /* Reduced */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card-details-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .detail-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    /* Reduced */
+    font-weight: 500;
+    margin-bottom: 0;
+    display: block;
+  }
+
+  .detail-value {
+    color: #fff;
+    font-size: 15px;
+    /* Reduced */
+    font-weight: 600;
+  }
+
+  .detail-value.free {
+    color: #4CAF50;
+  }
+
+  .detail-value.expiring {
+    color: #FF9800;
+  }
+
+  /* Card Buttons - SMALLER */
+  .card-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    flex-wrap: nowrap;
+  }
+
+  .card-btn {
+    padding: 7px 12px;
+    /* Adjusted */
+    border-radius: 5px;
+    border: none;
+    font-size: 13px;
+    /* Adjusted */
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 105px;
+    /* Adjusted */
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    flex: 1;
+  }
+
+  .card-btn i {
+    margin-right: 5px;
+    font-size: 13px;
+    /* Adjusted */
+  }
+
+  .card-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .show-details-btn:hover {
+    background-color: rgba(33, 150, 243, 0.3);
+    border-color: rgba(33, 150, 243, 0.5);
+  }
+
+  .hide-details-btn:hover {
+    background-color: rgba(244, 67, 54, 0.3);
+    border-color: rgba(244, 67, 54, 0.5);
+  }
+
+  .upgrade-card-btn:hover {
+    background-color: rgba(255, 193, 7, 0.3);
+    border-color: rgba(255, 193, 7, 0.5);
+  }
+
+  /* Wallet icon - और छोटा */
+  .wallet-icon {
+    color: #fff;
+    font-size: 22px;
+    /* Reduced from 24px */
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    /* Reduced from 10px */
+    border-radius: 8px;
+    width: 45px;
+    /* Reduced from 50px */
+    height: 45px;
+    /* Reduced from 50px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    /* Reduced from 15px */
+  }
+
+  /* Info box title - छोटा */
+  .info-box-title {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    /* Reduced from 18px */
+    font-weight: 500;
+    margin-bottom: 8px;
+    /* Reduced from 10px */
+    text-align: left;
+  }
+
+  /* Dollar amount - और छोटा */
+  .dollar-amount {
+    color: #fff;
+    font-size: 24px;
+    /* Reduced from 28px */
+    font-weight: 700;
+    margin-bottom: 10px;
+    /* Reduced from 15px */
+    text-align: left;
+  }
+
+  /* Account number section with copy button - और कॉम्पैक्ट */
+  .account-number-section {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    /* Reduced from 20px */
+    gap: 8px;
+    /* Reduced from 10px */
+  }
+
+  .account-number {
+    color: #fff;
+    font-size: 16px;
+    /* Reduced from 18px */
+    font-weight: 600;
+    text-align: left;
+    letter-spacing: 0.5px;
+    /* Reduced from 1px */
+    padding: 5px 0;
+    /* Reduced from 6px */
+  }
+
+  /* Copy button - और छोटा */
+  .copy-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    /* Reduced from 16px */
+    padding: 5px;
+    /* Reduced from 6px */
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    /* Reduced from 36px */
+    height: 32px;
+    /* Reduced from 36px */
+  }
+
+  .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+  }
+
+  /* Buttons container - और कॉम्पैक्ट */
+  .buttons-container {
+    display: flex;
+    gap: 12px;
+    /* Reduced from 15px */
+    margin-top: 15px;
+    /* Reduced from 20px */
+  }
+
+  /* Button styles - और छोटा */
+  .btn {
+    padding: 8px 15px;
+    /* Reduced from 10px 20px */
+    border-radius: 5px;
+    border: none;
+    font-size: 14px;
+    /* Reduced from 15px */
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 100px;
+    /* Reduced from 110px */
+    text-align: center;
+  }
+
+  .withdraw-btn {
+    background-color: rgba(255, 75, 75, 0.2);
+    color: #ff9f9f;
+    border: 1px solid rgba(255, 75, 75, 0.3);
+  }
+
+  .deposit-btn {
+    background-color: rgba(75, 255, 100, 0.2);
+    color: #9fffaf;
+    border: 1px solid rgba(75, 255, 100, 0.3);
+  }
+
+  .contact-btn {
+    background-color: rgba(100, 150, 255, 0.2);
+    color: #afc9ff;
+    border: 1px solid rgba(100, 150, 255, 0.3);
+    width: 100%;
+    margin-top: 10px;
+    /* Reduced from 15px */
+    padding: 8px 15px;
+    /* Reduced from 10px 20px */
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .withdraw-btn:hover {
+    background-color: rgba(255, 75, 75, 0.3);
+    color: #ff6b6b;
+    border-color: rgba(255, 75, 75, 0.5);
+  }
+
+  .deposit-btn:hover {
+    background-color: rgba(75, 255, 100, 0.3);
+    color: #6bff8b;
+    border-color: rgba(75, 255, 100, 0.5);
+  }
+
+  .contact-btn:hover {
+    background-color: rgba(100, 150, 255, 0.3);
+    color: #8fb4ff;
+    border-color: rgba(100, 150, 255, 0.5);
+  }
+
+  /* Help description - और छोटा */
+  .help-description {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    /* Reduced from 15px */
+    line-height: 1.5;
+    /* Reduced from 1.6 */
+    text-align: left;
+    margin-top: 8px;
+    /* Reduced from 10px */
+    margin-bottom: 15px;
+    /* Reduced from 20px */
+    flex-grow: 1;
+  }
+
+  /* Need Help box specific adjustments */
+
+
+  /* Copy notification */
+  .copy-notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 5px;
+    font-size: 16px;
+    z-index: 1000;
+    display: none;
+    transition: all 0.3s ease;
+  }
+
+  /* Different colored borders for sequence boxes */
+  .sequence-box:nth-child(1) {
+    border-top: 3px solid rgba(52, 152, 219, 0.7);
+  }
+
+  .sequence-box:nth-child(2) {
+    border-top: 3px solid rgba(46, 204, 113, 0.7);
+  }
+
+  .sequence-box:nth-child(3) {
+    border-top: 3px solid rgba(231, 76, 60, 0.7);
+  }
+
+  .sequence-box:nth-child(4) {
+    border-top: 3px solid rgba(243, 156, 18, 0.7);
+  }
+
+  /* RECENT WITHDRAW SECTION - ADDED WITH DATA */
+  .recent-withdraw-container {
+    width: 1000px;
+    margin: 0 auto;
+    margin-top: 50px;
+    margin-bottom: 100px;
+  }
+
+  .recent-withdraw-section {
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 30px;
+    transition: all 0.3s ease;
+    border-left: 1px solid transparent;
+    backdrop-filter: blur(5px);
+    border-top: 3px solid rgba(52, 152, 219, 0.7);
+  }
+
+  .recent-withdraw-section:hover {
+    border-left: 1px solid #fff;
+    box-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+  }
+
+  .recent-withdraw-header {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .recent-withdraw-title {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .recent-withdraw-title i {
+    color: rgba(52, 152, 219, 0.9);
+    font-size: 28px;
+  }
+
+  /* Table Header */
+  .recent-withdraw-table-header {
+    display: grid;
+    grid-template-columns: 1fr 2fr 2fr 1fr;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .recent-header-cell {
+    padding: 8px 0;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .recent-transaction-history {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .recent-amount-cell {
+    text-align: right;
+    position: relative;
+    padding-right: 20px;
+  }
+
+  .recent-status-subheader {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: none;
+    letter-spacing: 0;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 4px;
+    width: 100%;
+    text-align: right;
+    padding-right: 20px;
+  }
+
+  .recent-transaction-link {
+    color: rgba(52, 152, 219, 0.9);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .recent-transaction-link:hover {
+    color: rgba(52, 152, 219, 1);
+    text-decoration: underline;
+  }
+
+  .recent-arrow {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* Table Body with Data Rows */
+  .recent-table-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .recent-table-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 2fr 1fr;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 16px 20px;
+    align-items: center;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+  }
+
+  .recent-table-row:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .recent-table-cell {
+    padding: 8px 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 15px;
+  }
+
+  .recent-amount-data {
+    text-align: right;
+    font-weight: 600;
+    color: #fff;
+    position: relative;
+    padding-right: 20px;
+  }
+
+  .recent-status {
+    font-size: 12px;
+    font-weight: 500;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 4px;
+    width: 100%;
+    text-align: right;
+    padding-right: 20px;
+  }
+
+  .status-completed {
+    color: #4CAF50;
+  }
+
+  .status-pending {
+    color: #FF9800;
+  }
+
+  .status-failed {
+    color: #F44336;
+  }
+
+  .view-details-btn {
+    background: transparent;
+    border: 1px solid rgba(52, 152, 219, 0.5);
+    color: rgba(52, 152, 219, 0.9);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .view-details-btn:hover {
+    background-color: rgba(52, 152, 219, 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* RESPONSIVE DESIGN FOR SMALLER CARD */
+  @media (max-width: 1200px) {
+
+    .top-header,
+    .info-boxes-wrapper,
+    .sequence-container,
+    .credit-card-container,
+    .recent-withdraw-container {
+      width: 800px;
+    }
+
+    .search-profile-box {
+      max-width: 800px;
+    }
+
+    .flip-card-container {
+      width: 320px;
+      height: 210px;
+    }
+
+    .card-details-box {
+      height: 210px;
+    }
+
+    .sequence-row {
+      gap: 15px;
+    }
+
+    .card-number-main {
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+
+    .card-number-last4 {
+      font-size: 24px;
+      letter-spacing: 3px;
+    }
+
+    .card-holder {
+      font-size: 16px;
+      top: -20px;
+    }
+
+    .card-btn {
+      min-width: 95px;
+      font-size: 12px;
+    }
+
+    .recent-withdraw-table-header {
+      grid-template-columns: 1fr 1.5fr 2fr 1fr;
+    }
+
+    .recent-table-row {
+      grid-template-columns: 1fr 1.5fr 2fr 1fr;
+    }
+  }
+
+  @media (max-width: 900px) {
+
+    .top-header,
+    .info-boxes-wrapper,
+    .sequence-container,
+    .credit-card-container,
+    .recent-withdraw-container {
+      width: 90%;
+    }
+
+    .search-profile-box {
+      flex-direction: column;
+      gap: 20px;
+      padding: 25px;
+    }
+
+    .profile-section {
+      border-left: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-left: 0;
+      padding-top: 20px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .search-section {
+      width: 100%;
+    }
+
+    .search-container-wrapper {
+      max-width: 100%;
+    }
+
+    .sequence-row {
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .sequence-box {
+      max-width: calc(50% - 10px);
+      min-width: calc(50% - 10px);
+      flex: 0 0 calc(50% - 10px);
+    }
+
+    /* Side by side layout for mobile */
+    .credit-card-body {
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .flip-card-container {
+      width: 100%;
+      height: 200px;
+    }
+
+    .card-details-box {
+      height: auto;
+      min-height: 200px;
+    }
+
+    .card-buttons {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .card-btn {
+      min-width: 110px;
+      flex: none;
+    }
+
+    .recent-withdraw-table-header {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 10px;
+    }
+
+    .recent-table-row {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 10px;
+      padding: 12px 15px;
+    }
+
+    .recent-header-cell:nth-child(3),
+    .recent-header-cell:nth-child(4) {
+      grid-column: span 1;
+    }
+
+    .recent-amount-cell {
+      text-align: left;
+      padding-right: 0;
+    }
+
+    .recent-status-subheader {
+      text-align: left;
+      position: static;
+      margin-top: 2px;
+      padding-right: 0;
+    }
+
+    .recent-transaction-history {
+      justify-content: flex-start;
+    }
+
+    .recent-amount-data {
+      text-align: left;
+      padding-right: 0;
+    }
+
+    .recent-status {
+      position: static;
+      text-align: left;
+      padding-right: 0;
+      margin-top: 2px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .main-content {
+      margin-left: 0;
+      width: 100%;
+      padding-top: 20px;
+    }
+
+    .top-header {
+      width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .info-boxes-wrapper {
+      flex-direction: column;
+    }
+
+    .sidebar-menu {
+      width: 60px;
+    }
+
+    .sidebar-menu .logo a {
+      left: 15px;
+      font-size: 0;
+    }
+
+    .sidebar-menu .logo a:after {
+      content: "UP";
+      font-size: 20px;
+    }
+
+    .sidebar-menu .menu a span {
+      display: none;
+    }
+
+    .sidebar-menu .menu i {
+      padding-right: 0;
+      font-size: 24px;
+    }
+
+    .profile-box a span {
+      display: none;
+    }
+
+    .card-number-main {
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .card-number-last4 {
+      font-size: 22px;
+      letter-spacing: 3px;
+    }
+
+    .card-holder {
+      font-size: 14px;
+      top: -15px;
+      position: relative;
+      left: 0;
+      transform: none;
+      margin-bottom: 10px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .card-btn {
+      min-width: 100%;
+      margin-bottom: 8px;
+    }
+
+    .recent-withdraw-table-header {
+      padding: 12px 15px;
+    }
+
+    .recent-table-row {
+      padding: 10px 12px;
+    }
+
+    .sequence-box {
+      max-width: 100%;
+      min-width: 100%;
+      flex: 0 0 100%;
+    }
+
+    .flip-card-container {
+      height: 180px;
+    }
+
+    .magnetic-strip {
+      height: 35px;
+      top: 15px;
+    }
+
+    .card-back-details {
+      top: 60px;
+      left: 15px;
+      font-size: 11px;
+    }
+
+    .signature-panel {
+      top: 100px;
+      left: 15px;
+      right: 15px;
+      height: 35px;
+      padding: 4px 8px;
+    }
+
+    .card-back-logo {
+      bottom: 90px;
+      right: 15px;
+    }
+
+    .security-text {
+      font-size: 8px;
+      bottom: 15px;
+    }
+  }
 }

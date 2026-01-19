@@ -1,39 +1,363 @@
-<div class="container py-4">
-  <h4 class="recommend-title">Recommend</h4>
+ <div class="main-box">
+    
+        <!-- MAIN CONTENT AREA - EVERYTHING SCROLLS NOW -->
+        <div class="main-content">
+            <!-- TOP HEADER WITH SEARCH AND PROFILE IN ONE BOX -->
+            <div class="top-header">
+                <!-- UPDATED: Single box containing both search and profile -->
+                <div class="search-profile-box" id="searchWrapper">
+                    <!-- Left side: Search section -->
+                    <div class="search-section">
+                        <div class="search-container-wrapper">
+                            <div class="search-container">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="search-input" placeholder="Search transactions, cards, or settings..." id="searchInput">
+                            </div>
+                        </div>
+                    </div>
 
-  <div class="product-grid">
-    <div class="product-card"
-         *ngFor="let product of visibleProducts">
+                    <!-- Right side: Profile section - INSIDE THE SAME BOX -->
+                    <div class="profile-section">
+                        <div class="profile-image-box">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Profile" class="profile-image">
+                        </div>
+                        <div class="profile-text">
+                            <div class="profile-name">Alex Johnson</div>
+                            <div class="profile-role">Premium Member</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-      <img [src]="product.image"
-           class="product-img main-img">
+            <!-- Info boxes wrapper - NOW IN NORMAL FLOW -->
+            <div class="info-boxes-wrapper">
+                <!-- Box 1: Availability Balance - MORE COMPACT -->
+                <div class="info-box">
+                    <div class="wallet-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="info-box-title">Availability Balance</div>
+                    <div class="dollar-amount">$0</div>
+                    
+                    <!-- Account number with copy button -->
+                    <div class="account-number-section">
+                        <div class="account-number">4572 5756 13</div>
+                        <button class="copy-btn" id="copyBtn">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="buttons-container">
+                        <button class="btn withdraw-btn">Withdraw</button>
+                        <button class="btn deposit-btn">Deposit</button>
+                    </div>
+                </div>
 
-      <img *ngIf="product.hoverImage"
-           [src]="product.hoverImage"
-           class="product-img hover-img">
+                <!-- Box 2: Need Help - MORE COMPACT -->
+                <div class="info-box">
+                    <div class="info-box-title">Need Help?</div>
+                    <div class="help-description">
+                        Have questions about your account?<br>
+                        Our experts are here to help.
+                    </div>
+                    <button class="btn contact-btn">Contact Us</button>
+                </div>
+            </div>
 
-      <div class="card-body">
-        <div class="product-title">{{ product.title }}</div>
+            <!-- Sequence boxes container - UPDATED WITH REAL ICONS AND WIDER BOXES -->
+            <div class="sequence-container">
+                <!-- Single row with ONLY 4 boxes - NOW WIDER TO MATCH ABOVE BOXES -->
+                <div class="sequence-row" id="firstRow">
+                    <!-- Box 1: Debit Card Applied -->
+                    <div class="sequence-box">
+                        <div class="sequence-number">1</div>
+                        <div class="sequence-icon">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+                        <!-- Checkbox in circle -->
+                        <div class="checkbox-circle-container">
+                            <input type="checkbox" id="box1" class="checkbox-circle">
+                            <label for="box1"></label>
+                        </div>
+                        <div class="sequence-title">Debit Card Applied</div>
+                    </div>
+                    
+                    <!-- Box 2: Email Verified -->
+                    <div class="sequence-box">
+                        <div class="sequence-number">2</div>
+                        <div class="sequence-icon">
+                            <i class="fa-solid fa-envelope-circle-check"></i>
+                        </div>
+                        <!-- Checkbox in circle -->
+                        <div class="checkbox-circle-container">
+                            <input type="checkbox" id="box2" class="checkbox-circle" checked>
+                            <label for="box2"></label>
+                        </div>
+                        <div class="sequence-title">Email Verified</div>
+                    </div>
+                    
+                    <!-- Box 3: Add Deposit Method -->
+                    <div class="sequence-box">
+                        <div class="sequence-number">3</div>
+                        <div class="sequence-icon">
+                            <i class="fa-solid fa-money-bill-transfer"></i>
+                        </div>
+                        <!-- Checkbox in circle -->
+                        <div class="checkbox-circle-container">
+                            <input type="checkbox" id="box3" class="checkbox-circle">
+                            <label for="box3"></label>
+                        </div>
+                        <div class="sequence-title">Add Deposit Method</div>
+                    </div>
+                    
+                    <!-- Box 4: Add Withdraw Method -->
+                    <div class="sequence-box">
+                        <div class="sequence-number">4</div>
+                        <div class="sequence-icon">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </div>
+                        <!-- Checkbox in circle -->
+                        <div class="checkbox-circle-container">
+                            <input type="checkbox" id="box4" class="checkbox-circle">
+                            <label for="box4"></label>
+                        </div>
+                        <div class="sequence-title">Add Withdraw Method</div>
+                    </div>
+                </div>
+            </div>
 
-        <div class="price-row">
-          <div>
-            <span class="price">${{ product.price }}</span>
-            <span *ngIf="product.discount"
-                  class="discount">-{{ product.discount }}%</span>
-          </div>
+            <!-- Credit Card Section - UPDATED WITH SMALLER CARD SIDE BY SIDE WITH DETAILS -->
+            <div class="credit-card-container">
+                <div class="credit-card-section">
+                    <div class="credit-card-header">
+                        <div class="credit-card-title">
+                            <i class="fa-solid fa-credit-card"></i>
+                            Visa Gold Card
+                        </div>
+                        <!-- TIMER DISPLAY REMOVED FROM HTML -->
+                    </div>
+                    
+                    <!-- NEW: Card and Details side by side -->
+                    <div class="credit-card-body">
+                        <!-- Flip Card Container - SMALLER -->
+                        <div class="flip-card-container">
+                            <div class="flip-card" id="flipCard">
+                                <!-- Front of Card (Original Card) - SMALLER -->
+                                <div class="flip-card-front">
+                                    <!-- Card top section -->
+                                    <div class="card-top">
+                                        <div class="card-type">Visa Gold</div>
+                                        <div class="card-right-section">
+                                            <div class="card-chip"></div>
+                                            <div class="contactless-symbol">
+                                                <div class="contactless-line"></div>
+                                                <div class="contactless-line"></div>
+                                                <div class="contactless-line"></div>
+                                                <div class="contactless-line"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Card number section -->
+                                    <div class="card-number-section">
+                                        <div class="card-number-main">4000 1234 5678 9010</div>
+                                        <div class="card-number-last4">4000</div>
+                                    </div>
+                                    
+                                    <!-- Card bottom section -->
+                                    <div class="card-bottom">
+                                        <div class="card-bottom-left">
+                                            <div class="card-expiry-label">GOOD THRU</div>
+                                            <div class="card-expiry">12/20</div>
+                                        </div>
+                                        <div class="card-holder">EISHA KHANNA</div>
+                                        <div class="card-logo">
+                                            <div class="card-logo-main">VISA</div>
+                                            <div class="card-logo-type">Gold</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Back of Card (Realistic Design) - SMALLER -->
+                                <div class="flip-card-back">
+                                    <!-- Magnetic strip -->
+                                    <div class="magnetic-strip"></div>
+                                    
+                                    <!-- Card details on back -->
+                                    <div class="card-back-details">
+                                        <div class="card-back-number">4000 1234 5678 9010</div>
+                                        <div class="card-back-expiry">12/20</div>
+                                        <div class="card-back-holder">EISHA KHANNA</div>
+                                    </div>
+                                    
+                                    <!-- Signature panel with CVV -->
+                                    <div class="signature-panel">
+                                        <div class="signature-label">Authorized Signature</div>
+                                        <div class="signature-line"></div>
+                                        <div class="cvv-section">
+                                            <span class="cvv-label">CVV</span>
+                                            <span class="cvv-number">123</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Card logo - UPDATED: NOW ABOVE CVV SECTION -->
+                                    <!-- <div class="card-back-logo">
+                                        <div class="card-logo">
+                                            <div class="card-logo-main">VISA</div>
+                                            <div class="card-logo-type">Gold</div>
+                                        </div>
+                                    </div> -->
+                                    
+                                    <!-- Security text -->
+                                    <div class="security-text">
+                                        For customer service call +1-800-123-4567
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Card Details Box - Right Side SMALLER -->
+                        <div class="card-details-box">
+                            <div class="card-details-title">Visa Gold Card Details</div>
+                            <ul class="card-details-list">
+                                <li class="card-details-item">
+                                    <span class="detail-label">Card Type</span>
+                                    <span class="detail-value free">Visa Gold</span>
+                                </li>
+                                <li class="card-details-item">
+                                    <span class="detail-label">Card Number</span>
+                                    <span class="detail-value">4000 1234 5678 9010</span>
+                                </li>
+                                <li class="card-details-item">
+                                    <span class="detail-label">Expiry Date</span>
+                                    <span class="detail-value expiring">12/2020</span>
+                                </li>
+                                <li class="card-details-item">
+                                    <span class="detail-label">Card Holder</span>
+                                    <span class="detail-value">EISHA KHANNA</span>
+                                </li>
+                            </ul>
+                            
+                            <!-- Card Buttons -->
+                            <div class="card-buttons">
+                                <button class="card-btn show-details-btn" id="showDetailsBtn">
+                                    <i class="fa-solid fa-eye"></i> Show Details
+                                </button>
+                                <button class="card-btn hide-details-btn" id="hideDetailsBtn">
+                                    <i class="fa-solid fa-eye-slash"></i> Hide Details
+                                </button>
+                                <button class="card-btn upgrade-card-btn" id="upgradeCardBtn">
+                                    <i class="fa-solid fa-arrow-up"></i> Upgrade
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-          <button class="cart-btn">
-            <i class="fa-solid fa-cart-shopping"></i>
-          </button>
-        </div> 
-      </div>
-
+            <!-- RECENT WITHDRAW SECTION - ADDED WITH DATA -->
+            <div class="recent-withdraw-container">
+                <div class="recent-withdraw-section">
+                    <div class="recent-withdraw-header">
+                        <h2 class="recent-withdraw-title">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                            Recent Withdraw
+                        </h2>
+                    </div>
+                    
+                    <div class="recent-withdraw-table-header">
+                        <div class="recent-header-cell">Date</div>
+                        <div class="recent-header-cell">Description</div>
+                        <div class="recent-header-cell recent-transaction-history">
+                            <a href="#" class="recent-transaction-link" id="recentTransactionLink">
+                                Transaction History
+                                <span class="recent-arrow">></span>
+                            </a>
+                        </div>
+                        <div class="recent-header-cell recent-amount-cell">
+                            Amount
+                            <span class="recent-status-subheader">Status</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Table Body with Data Rows -->
+                    <div class="recent-table-body">
+                        <!-- Row 1 -->
+                        <div class="recent-table-row">
+                            <div class="recent-table-cell">15-10-2024</div>
+                            <div class="recent-table-cell">Bank Transfer to HDFC Bank</div>
+                            <div class="recent-table-cell">
+                                <button class="view-details-btn">
+                                    <i class="fa-solid fa-eye"></i> View Details
+                                </button>
+                            </div>
+                            <div class="recent-table-cell recent-amount-data">
+                                $500.00
+                                <span class="recent-status status-completed">Completed</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Row 2 -->
+                        <div class="recent-table-row">
+                            <div class="recent-table-cell">10-10-2024</div>
+                            <div class="recent-table-cell">Withdrawal to ICICI Bank</div>
+                            <div class="recent-table-cell">
+                                <button class="view-details-btn">
+                                    <i class="fa-solid fa-eye"></i> View Details
+                                </button>
+                            </div>
+                            <div class="recent-table-cell recent-amount-data">
+                                $250.00
+                                <span class="recent-status status-pending">Pending</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Row 3 -->
+                        <div class="recent-table-row">
+                            <div class="recent-table-cell">05-10-2024</div>
+                            <div class="recent-table-cell">Cash Withdrawal via ATM</div>
+                            <div class="recent-table-cell">
+                                <button class="view-details-btn">
+                                    <i class="fa-solid fa-eye"></i> View Details
+                                </button>
+                            </div>
+                            <div class="recent-table-cell recent-amount-data">
+                                $100.00
+                                <span class="recent-status status-completed">Completed</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Row 4 -->
+                        <div class="recent-table-row">
+                            <div class="recent-table-cell">01-10-2024</div>
+                            <div class="recent-table-cell">UPI Transfer to Phone Number</div>
+                            <div class="recent-table-cell">
+                                <button class="view-details-btn">
+                                    <i class="fa-solid fa-eye"></i> View Details
+                                </button>
+                            </div>
+                            <div class="recent-table-cell recent-amount-data">
+                                $750.00
+                                <span class="recent-status status-failed">Failed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <div class="view-more-wrapper" *ngIf="showViewMore">
-    <button class="view-more-btn" (click)="viewMore()">
-      View more <i class="fa-solid fa-angle-down"></i>
-    </button>
-  </div>
-</div>
+    <!-- Copy notification -->
+    <div class="copy-notification" id="copyNotification">
+        Account number copied to clipboard!
+    </div>
+
+    <!-- Card Details Modal -->
+    <div class="copy-notification" id="cardDetailsNotification" style="width: 300px; text-align: center;">
+        Full card details would be shown here securely
+    </div>
+
+    <!-- Recent Withdraw Notification -->
+    <div class="copy-notification" id="recentWithdrawNotification" style="width: 350px; text-align: center;">
+        Transaction history would be shown here
+    </div>
